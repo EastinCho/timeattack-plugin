@@ -1,0 +1,110 @@
+{
+  "event_date": "2026-06-12",
+  "products": [
+    {
+      "index": 1,
+      "product_uuid": "c0de9975-865d-494a-a26a-d83193592a4d",
+      "product_url": "https://www.idus.com/v2/product/c0de9975-865d-494a-a26a-d83193592a4d",
+      "product_name": "2026 수확! 산지직송 초당옥수수 10입",
+      "product_name_summary": "초당옥수수 10입",
+      "origin_price": "23,900",
+      "final_price": "-",
+      "discount_rate": "15%",
+      "image_url": "https://image.idus.com/image/files/c36e49c0fe76409faedfec7b15d65c31.jpg",
+      "image_urls": [
+        "https://image.idus.com/image/files/c36e49c0fe76409faedfec7b15d65c31.jpg",
+        "https://image.idus.com/image/files/7a7dfc708d7d477c8b37fb093e7c161e.jpg",
+        "https://image.idus.com/image/files/427f66087106456481f360e73e44a586.jpg",
+        "https://image.idus.com/image/files/8453cad9b6ad4771a98a44c1a231b035.jpg"
+      ],
+      "default_option": "10입"
+    },
+    {
+      "index": 2,
+      "product_uuid": "dca25a0c-f38a-42ca-a27e-c91b36a4eacc",
+      "product_url": "https://www.idus.com/v2/product/dca25a0c-f38a-42ca-a27e-c91b36a4eacc",
+      "product_name": "🔆국산통곡물🔆하루한끼 선식 미숫가루 쉐이크 10팩",
+      "product_name_summary": "국산 통곡물쉐이크",
+      "origin_price": "21,900",
+      "final_price": "17,186",
+      "discount_rate": "22%",
+      "image_url": "https://image.idus.com/image/files/2adfda8c53664a40bcc8e8a094d61d69.jpg",
+      "image_urls": [
+        "https://image.idus.com/image/files/2adfda8c53664a40bcc8e8a094d61d69.jpg",
+        "https://image.idus.com/image/files/db29323ea6134ae0a934e8c0c7530367.jpg",
+        "https://image.idus.com/image/files/637709f54d644bb49bbfca643d6ecbbe.jpg",
+        "https://image.idus.com/image/files/bd48fce3685d4270b6ec0686920eb051.jpg",
+        "https://image.idus.com/image/files/46a1f98dbe3444159fd85554cca5daba.jpg",
+        "https://image.idus.com/image/files/50ae3f32b43d44f2bb4408b472894b44.jpg",
+        "https://image.idus.com/image/files/4b605eddb01f40b793c9fa382d5c8201.jpg",
+        "https://image.idus.com/image/files/6fb599ba02624e0ca5c1da6992edca9b.jpg",
+        "https://image.idus.com/image/files/ed2b54864a5d435e94c9a3a31cf09367.jpg"
+      ],
+      "default_option": "10팩"
+    },
+    {
+      "index": 3,
+      "product_uuid": "c31c8918-846a-4b62-a994-413eb2f23e8f",
+      "product_url": "https://www.idus.com/v2/product/c31c8918-846a-4b62-a994-413eb2f23e8f",
+      "product_name": "시원하고 쫄깃한 메밀소바 (75년 전통 18번완당집)",
+      "product_name_summary": "메밀 소바",
+      "origin_price": "18,000",
+      "final_price": "11,448",
+      "discount_rate": "36%",
+      "image_url": "https://image.idus.com/image/files/504addb69f8d446daef145a2778e7e15.png",
+      "image_urls": [
+        "https://image.idus.com/image/files/504addb69f8d446daef145a2778e7e15.png",
+        "https://image.idus.com/image/files/4b98fafd13bd495e8aacc2de7f615b85.png",
+        "https://image.idus.com/image/files/c115592208f941f5b896956db2d2cb56.png",
+        "https://image.idus.com/image/files/98b7d5e1a91240798da6967beab56260.jpg"
+      ],
+      "default_option": null
+    },
+    {
+      "index": 4,
+      "product_uuid": "8351a773-313b-4681-acc3-92f4fff1f576",
+      "product_url": "https://www.idus.com/v2/product/8351a773-313b-4681-acc3-92f4fff1f576",
+      "product_name": "[선물포장] 한글 패턴 유리컵 4개 세트(실속선물추천)",
+      "product_name_summary": "한글패턴 유리컵",
+      "origin_price": "39,000",
+      "final_price": "26,325",
+      "discount_rate": "33%",
+      "image_url": "https://image.idus.com/image/files/eb8fe917fee34f7c8bc5c53bec4e403c.jpg",
+      "image_urls": [
+        "https://image.idus.com/image/files/eb8fe917fee34f7c8bc5c53bec4e403c.jpg",
+        "https://image.idus.com/image/files/680b7aa48e964bcb8812ed03c418e196.jpg",
+        "https://image.idus.com/image/files/f9f59d04124844b8ab2c002185338483.jpg",
+        "https://image.idus.com/image/files/50fdf64ec41b4f2b8f8e589433975ba9.jpg",
+        "https://image.idus.com/image/files/a7678a1e64f14c0bab2c9347c9c23b86.jpg",
+        "https://image.idus.com/image/files/f55a4b2a140a4ef59e6477ca7640f417.jpg",
+        "https://image.idus.com/image/files/6bc76bbc924e4d268abb227674093293.jpg",
+        "https://image.idus.com/image/files/0f3c387733bc48dcaadf1bcd6ab0c096.jpg",
+        "https://image.idus.com/image/files/4b1ccac684654a628ffc815f1d91bc8e.jpg"
+      ],
+      "default_option": null
+    },
+    {
+      "index": 5,
+      "product_uuid": "46607711-ce60-404b-bf33-3be36d475cd5",
+      "product_url": "https://www.idus.com/v2/product/46607711-ce60-404b-bf33-3be36d475cd5",
+      "product_name": "삼얼토 미니화병 오브제 (소반,인센스홀더 포함)",
+      "product_name_summary": "미니 화병",
+      "origin_price": "18,000",
+      "final_price": "-",
+      "discount_rate": "17%",
+      "image_url": "https://image.idus.com/image/files/c92259efa9c044ac87cc6e0e9fb27527.jpg",
+      "image_urls": [
+        "https://image.idus.com/image/files/c92259efa9c044ac87cc6e0e9fb27527.jpg",
+        "https://image.idus.com/image/files/ff9da1acdd404e978e3c58a5083e2d7f.jpg",
+        "https://image.idus.com/image/files/0ab6a1dfccd9462283c6fc4852a191b8.jpg",
+        "https://image.idus.com/image/files/aa479f80f3084eb9b86298111b023bf9.jpg",
+        "https://image.idus.com/image/files/f48d47f468504e269db73efb6ba9e08a.jpg",
+        "https://image.idus.com/image/files/279e9f3e102c4f8b986888a5ad77dd8e.jpg",
+        "https://image.idus.com/image/files/3272e0ae5c2d49cbaf61257da2a40ae0.jpg",
+        "https://image.idus.com/image/files/40d812529e4f4d1dbfca3149184c4a26.jpg",
+        "https://image.idus.com/image/files/219bddfb3fb6474ab13c77ce5b61703a.jpg"
+      ],
+      "default_option": null
+    }
+  ]
+}

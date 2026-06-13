@@ -1,0 +1,12 @@
+{
+  "name": "타임어택 이미지 생성기",
+  "id": "1612789640180387846",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "reasoning": "AI 이미지 생성 API 및 외부 이미지 리소스에 접근하기 위해 필요합니다."
+  }
+}

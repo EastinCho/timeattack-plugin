@@ -1,0 +1,741 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #f5f5f5;
+        font-size: 13px;
+      }
+      h2 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #666;
+      }
+      input[type="text"], input[type="date"], input[type="password"], select, textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #d0d0d0;
+        border-radius: 6px;
+        font-size: 12px;
+        font-family: inherit;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+      }
+      button {
+        width: 100%;
+        padding: 11px;
+        background: #f1562b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #d94720; }
+      button:disabled { background: #bbb; cursor: not-allowed; }
+
+      .section {
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+
+      /* 상단 타이틀 + 설정 버튼 */
+      .topRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .topRow .title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+      }
+      #resetBtn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        background: #eee;
+        color: #555;
+        border: none;
+        border-radius: 999px;
+        font-size: 16px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      #resetBtn:hover { background: #ddd; }
+      .topRow .rightBtns { display: flex; gap: 6px; }
+
+      /* 탭 */
+      .tabRow {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .tab {
+        flex: 1;
+        padding: 9px 10px;
+        background: #e4e4e4;
+        color: #555;
+        border: none;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tab.active { background: #f1562b; color: white; }
+      .tab-content { display: none; }
+      .tab-content.active { display: block; }
+
+      /* CSV 업로드 */
+      .file-drop {
+        border: 2px dashed #c8c8c8;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        background: #fafafa;
+        transition: all 0.15s;
+        margin-bottom: 10px;
+      }
+      .file-drop:hover, .file-drop.drag {
+        border-color: #f1562b;
+        background: #fff6f2;
+      }
+      .file-drop input[type="file"] { display: none; }
+      .file-name {
+        font-size: 12px;
+        color: #f1562b;
+        margin-top: 8px;
+        word-break: break-all;
+      }
+
+      /* 날짜 목록 */
+      .date-list {
+        max-height: 140px;
+        overflow-y: auto;
+        border: 1px solid #e4e4e4;
+        border-radius: 6px;
+        background: #fafafa;
+        margin-bottom: 10px;
+      }
+      .date-item {
+        padding: 8px 12px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .date-item:last-child { border-bottom: none; }
+      .date-item:hover { background: #fff6f2; }
+      .date-item.selected { background: #ffe8dd; color: #d94720; font-weight: 600; }
+      .date-item .count { color: #888; font-size: 11px; }
+
+      /* 오버뷰 */
+      .overview-list {
+        border: 1px solid #e4e4e4;
+        border-radius: 6px;
+        background: #fafafa;
+        padding: 6px;
+        margin-bottom: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .overview-item {
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 4px;
+        line-height: 1.35;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .overview-item:last-child { border-bottom: none; }
+      .overview-item .name { color: #333; word-break: break-all; }
+      .overview-item .meta { color: #888; font-size: 11px; margin-top: 2px; }
+      .overview-warning {
+        padding: 8px 10px;
+        background: #fff3cd;
+        color: #856404;
+        border-radius: 6px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      /* 작품 카드 */
+      .product-card {
+        border: 1px solid #e4e4e4;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        background: #fafafa;
+        overflow: hidden;
+      }
+      .product-card h3 {
+        margin: 0;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #f1562b;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        user-select: none;
+        background: #fff6f2;
+        border-bottom: 1px solid #e4e4e4;
+      }
+      .product-card.collapsed h3 { border-bottom: none; }
+      .product-card .card-body { padding: 12px 14px; }
+      .product-card.collapsed .card-body { display: none; }
+      .product-card h3 .caret {
+        font-size: 13px;
+        color: #f1562b;
+        font-weight: 600;
+        transition: transform 0.15s;
+      }
+      .product-card.collapsed h3 .caret { transform: rotate(-90deg); }
+
+      /* 이미지 썸네일 가로 스크롤 strip */
+      .thumb-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: -4px 0 10px;
+        padding-bottom: 6px;
+      }
+      .thumb-strip::-webkit-scrollbar { height: 6px; }
+      .thumb-strip::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+      .thumb {
+        flex: 0 0 auto;
+        width: 64px;
+        height: 64px;
+        border-radius: 6px;
+        border: 2px solid transparent;
+        background-size: cover;
+        background-position: center;
+        background-color: #eee;
+        cursor: pointer;
+        transition: transform 0.1s, border-color 0.1s;
+      }
+      .thumb:hover { transform: scale(1.05); }
+      .thumb.selected { border-color: #f1562b; box-shadow: 0 0 0 1px #fff inset; }
+      .thumb-hint {
+        font-size: 11px;
+        color: #888;
+        margin: -4px 0 8px;
+      }
+
+      /* 뱃지 체크박스 */
+      .badge-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0 10px;
+        padding: 8px 10px;
+        background: #fff;
+        border-radius: 6px;
+        border: 1px solid #eee;
+      }
+      .badge-row input[type="checkbox"] {
+        margin: 0;
+        accent-color: #f1562b;
+      }
+      .badge-row label { margin: 0; font-size: 12px; color: #333; cursor: pointer; }
+
+      /* 상태/로그 */
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        min-height: 16px;
+      }
+      .status.error { color: #c62828; }
+      .status.success { color: #2e7d32; }
+      .log {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: #444;
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        border-radius: 6px;
+        padding: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        margin-top: 10px;
+      }
+      .hint {
+        font-size: 11px;
+        color: #888;
+        margin: 6px 0 10px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topRow">
+      <div class="title">타임어택 이미지 생성기</div>
+      <div class="rightBtns">
+        <button id="resetBtn" title="작품 카드 수정 내용만 초기화 (CSV/날짜 유지)">↺</button>
+      </div>
+    </div>
+
+    <div class="tabRow">
+      <button class="tab active" data-tab="basic">기본 정보</button>
+      <button class="tab" data-tab="detail">작품 상세</button>
+    </div>
+
+    <!-- ============ 기본 정보 탭 ============ -->
+    <div class="tab-content active" id="tab-basic">
+    <!-- 1. JSON 업로드 -->
+    <div class="section">
+      <h2>JSON 업로드</h2>
+      <label class="file-drop" id="jsonDrop">
+        <input id="jsonInput" type="file" accept=".json,application/json" />
+        <div>📄 timeattack.json 업로드</div>
+        <div class="file-name" id="jsonName"></div>
+      </label>
+      <p class="hint">
+        <b>타임어택_JSON_생성.command</b> 더블클릭으로 JSON 만들고 여기에 드롭하세요.<br>
+        이미지 URL, 옵션, 작품명 요약이 모두 자동으로 채워져요.
+      </p>
+    </div>
+
+    <!-- 2. 이벤트 일정 -->
+    <div class="section">
+      <h2>이벤트 날짜</h2>
+      <input id="eventDate" type="date" />
+      <p class="hint">JSON 업로드 시 <b>자동 채움</b>. 필요시 수정 가능. 적립금/쿠폰 안내의 <b>M/D(요일)</b>만 치환돼요 (시간/선착순은 템플릿 그대로).</p>
+    </div>
+
+    <!-- 3. 작품 오버뷰 -->
+    <div class="section" id="overviewSection" style="display:none;">
+      <h2>작품 오버뷰 <span id="overviewCountLabel" style="font-size:11px; font-weight:normal; color:#888;"></span></h2>
+      <div id="overviewWarning"></div>
+      <div class="overview-list" id="overviewList"></div>
+    </div>
+    </div><!-- /tab-basic -->
+
+    <!-- ============ 작품 상세 탭 ============ -->
+    <div class="tab-content" id="tab-detail">
+    <!-- 5. 작품 카드들 (자동 채움 + 수정) -->
+    <div class="section" id="cardSection" style="display:none;">
+      <h2>작품 정보 확인/수정</h2>
+      <div id="cardContainer"></div>
+    </div>
+
+    <!-- 6. 실행 버튼 -->
+    <div class="section">
+      <button id="updateContentBtn" style="background:#666; margin-bottom:8px;">내용만 다시 적용 (선택한 섹션에)</button>
+      <p class="hint" style="margin-top:-4px;">이미 생성된 섹션을 Figma에서 <b>클릭해서 선택</b>한 뒤 누르면 거기에 덮어써요 (섹션 새로 안 만듦).</p>
+      <button id="runBtn">섹션 새로 생성하기</button>
+    </div>
+    </div><!-- /tab-detail -->
+
+    <!-- 공통 상태/로그 (탭 바깥) -->
+    <div class="section">
+      <div class="status" id="status"></div>
+      <div class="log" id="log" style="display:none;"></div>
+    </div>
+
+    <script>
+      console.log('[plugin-ui] loaded build with thumbnail-strip v1');
+      const $ = (id) => document.getElementById(id);
+      const statusEl = $('status');
+      const logEl = $('log');
+
+      // ===== 상태 =====
+      let productCount = 0;       // jsonProducts.length
+      let eventDate = '';         // YYYY-MM-DD (JSON의 event_date 자동 채움)
+      let jsonProducts = [];      // Python CLI가 만든 products 배열
+      let jsonFileName = '';
+      let jsonText = '';
+      let productDrafts = {};     // product_uuid → {name, option, origin, rate, final, image, useBadge}
+
+      function setStatus(msg, cls) {
+        statusEl.textContent = msg || '';
+        statusEl.className = 'status ' + (cls || '');
+      }
+      function appendLog(lines) {
+        logEl.style.display = 'block';
+        logEl.textContent = (lines || []).join('\n');
+      }
+
+      // ===== 탭 전환 =====
+      function switchTab(name) {
+        document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+        document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === 'tab-' + name));
+      }
+      document.querySelectorAll('.tab').forEach((t) => {
+        t.addEventListener('click', () => switchTab(t.dataset.tab));
+      });
+
+      // ===== 초기화 (작품 상세 탭 내용만 — draft 비우고 CSV 원본값으로 복귀) =====
+      $('resetBtn').onclick = () => {
+        if (!confirm('작품 카드 수정 내용을 모두 초기화할까요?\n(CSV/진행일자는 유지돼요)')) return;
+        productDrafts = {};
+        renderCards();
+        persist();
+        setStatus('작품 상세 초기화 완료', 'success');
+      };
+
+
+      // ===== 이벤트 날짜 =====
+      $('eventDate').addEventListener('change', () => {
+        eventDate = $('eventDate').value || '';
+        schedulePersist();
+      });
+
+      // 작품 수는 진행일자 매칭 행 개수로 자동 감지 (renderOverview에서 설정)
+
+      // ===== JSON 업로드 =====
+      const jsonInput = $('jsonInput');
+      const jsonDrop = $('jsonDrop');
+      const jsonName = $('jsonName');
+
+      async function handleJsonFile(file) {
+        if (!file) return;
+        if (!/\.json$/i.test(file.name)) { setStatus('JSON 파일만 업로드 가능해요.', 'error'); return; }
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          const products = Array.isArray(data.products) ? data.products : [];
+          if (products.length === 0) { setStatus('JSON에 products 배열이 없습니다.', 'error'); return; }
+          jsonProducts = products;
+          jsonText = text;
+          jsonFileName = file.name;
+          jsonName.textContent = file.name;
+          // 이벤트 날짜 자동 채움 (이미 수동 입력한 게 있으면 유지)
+          if (data.event_date && !eventDate) {
+            eventDate = data.event_date;
+            $('eventDate').value = eventDate;
+          }
+          setStatus(`JSON 로드 완료 · 작품 ${products.length}개`, 'success');
+          renderOverview();
+          renderCards();
+          persist();
+        } catch (e) {
+          setStatus('JSON 읽기 실패: ' + (e.message || e), 'error');
+        }
+      }
+
+      jsonInput.addEventListener('change', (e) => handleJsonFile(e.target.files[0]));
+      ['dragenter', 'dragover'].forEach((ev) =>
+        jsonDrop.addEventListener(ev, (e) => { e.preventDefault(); jsonDrop.classList.add('drag'); }));
+      ['dragleave', 'drop'].forEach((ev) =>
+        jsonDrop.addEventListener(ev, (e) => { e.preventDefault(); jsonDrop.classList.remove('drag'); }));
+      jsonDrop.addEventListener('drop', (e) => {
+        const f = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleJsonFile(f);
+      });
+
+      // ===== 오버뷰 (JSON 업로드 결과 표시) =====
+      function renderOverview() {
+        const overviewList = $('overviewList');
+        overviewList.innerHTML = '';
+        const warn = $('overviewWarning');
+        warn.innerHTML = '';
+        if (jsonProducts.length === 0) {
+          $('overviewSection').style.display = 'none';
+          $('cardSection').style.display = 'none';
+          return;
+        }
+        productCount = jsonProducts.length;
+        $('overviewCountLabel').textContent = `(작품 ${productCount}개)`;
+
+        if (productCount !== 5 && productCount !== 6) {
+          warn.innerHTML = `<div class="overview-warning">⚠ 작품 수가 ${productCount}개입니다. 현재 <b>5개 또는 6개</b>만 지원돼요.</div>`;
+        }
+
+        for (const p of jsonProducts) {
+          const displayName = p.product_name_summary || p.product_name || '-';
+          const metaParts = [];
+          if (p.origin_price) metaParts.push(p.origin_price + '원');
+          if (p.final_price) metaParts.push('→ ' + p.final_price + '원');
+          if (p.discount_rate) metaParts.push(p.discount_rate);
+          if (p.default_option) metaParts.push('옵션: ' + p.default_option);
+          metaParts.push(p.image_url ? '이미지 ✓' : '이미지 ✗');
+          const item = document.createElement('div');
+          item.className = 'overview-item';
+          item.innerHTML = `
+            <div class="name">${escapeHtml(displayName)}</div>
+            <div class="meta">${escapeHtml(metaParts.join(' · '))}</div>
+          `;
+          overviewList.appendChild(item);
+        }
+        $('overviewSection').style.display = 'block';
+      }
+
+      // ===== 작품 카드 =====
+      function rowIdOf(p, idx) { return p.product_uuid || ('idx-' + idx); }
+
+      function renderCards() {
+        const container = $('cardContainer');
+        if (jsonProducts.length === 0) {
+          $('cardSection').style.display = 'none';
+          return;
+        }
+        container.innerHTML = '';
+        for (let i = 0; i < jsonProducts.length; i++) {
+          const idx = i + 1;
+          const p = jsonProducts[i];
+          const rowId = rowIdOf(p, idx);
+          const draft = productDrafts[rowId] || {};
+          const name = draft.name ?? p.product_name_summary ?? p.product_name ?? '';
+          const option = draft.option ?? p.default_option ?? '';
+          const originPrice = draft.originPrice ?? p.origin_price ?? '';
+          const finalPrice = draft.finalPrice ?? p.final_price ?? '';
+          const discountRate = draft.discountRate ?? (p.discount_rate || '').replace(/%/g, '');
+          const imageUrl = draft.imageUrl ?? p.image_url ?? '';
+          const imageUrls = Array.isArray(p.image_urls) ? p.image_urls : [];
+          const useBadge = draft.useBadge !== false;
+
+          let thumbsHtml = '';
+          try {
+            if (imageUrls.length > 0) {
+              const items = imageUrls.map((u) => {
+                const isSel = (u === imageUrl) ? ' selected' : '';
+                return '<div class="thumb' + isSel + '" data-url="' + escapeAttr(u) +
+                       '" style="background-image:url(\'' + escapeAttr(u) + '\')" title="' + escapeAttr(u) + '"></div>';
+              }).join('');
+              thumbsHtml =
+                '<div class="thumb-hint">아래 사진을 눌러 다른 이미지로 바꿀 수 있어요 (' + imageUrls.length + '장).</div>' +
+                '<div class="thumb-strip" data-rowid="' + escapeAttr(rowId) + '">' + items + '</div>';
+            }
+          } catch (e) {
+            console.error('thumb render error', e);
+            thumbsHtml = '';
+          }
+
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <h3 class="card-head">작품 ${idx} <span class="caret">▾</span></h3>
+            <div class="card-body">
+              <label>작품명 (10자 내외)</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="name" value="${escapeAttr(name)}" />
+
+              <label>옵션 (별도 텍스트박스)</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="option" value="${escapeAttr(option)}" placeholder="비워두면 빈 채로 남음" />
+
+              <label>원가 (취소선)</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="originPrice" value="${escapeAttr(originPrice)}" />
+              <label>할인율 (% 기호 제외, 예: 45)</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="discountRate" value="${escapeAttr(discountRate)}" />
+              <label>최종 할인가</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="finalPrice" value="${escapeAttr(finalPrice)}" />
+              <label>이미지 URL</label>
+              <input type="text" data-rowid="${escapeAttr(rowId)}" data-field="imageUrl" value="${escapeAttr(imageUrl)}" placeholder="https://image.idus.com/..." />
+              ${thumbsHtml}
+
+              <div class="badge-row">
+                <input type="checkbox" id="useBadge-${idx}" data-rowid="${escapeAttr(rowId)}" data-field="useBadge" ${useBadge ? 'checked' : ''} />
+                <label for="useBadge-${idx}">d+ 혜택가 뱃지 표시</label>
+              </div>
+
+              <button class="applyOneBtn" data-idx="${idx}" style="background:#888; padding:8px; font-size:12px;">이 작품만 다시 적용</button>
+              <p class="hint" style="margin-top:6px; margin-bottom:0;">Figma에서 기존 섹션 선택 후 누르면 이 작품(${idx}번)만 덮어써요.</p>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+        // 아코디언: 헤더(또는 세모) 어디 눌러도 자기 카드만 열림/닫힘 (다른 카드는 영향 없음)
+        container.querySelectorAll('.card-head').forEach((h) => {
+          h.addEventListener('click', () => {
+            h.parentElement.classList.toggle('collapsed');
+          });
+        });
+        container.querySelectorAll('input[data-rowid]').forEach((el) => {
+          const handler = () => {
+            const rowId = el.dataset.rowid;
+            const field = el.dataset.field;
+            if (!productDrafts[rowId]) productDrafts[rowId] = {};
+            if (el.type === 'checkbox') productDrafts[rowId][field] = el.checked;
+            else productDrafts[rowId][field] = el.value;
+            // 이미지 URL 입력값이 바뀌면 썸네일 strip의 선택 상태도 동기화
+            if (field === 'imageUrl') {
+              const strip = el.parentElement.querySelector(`.thumb-strip[data-rowid="${CSS.escape(rowId)}"]`);
+              if (strip) {
+                strip.querySelectorAll('.thumb').forEach((t) => {
+                  t.classList.toggle('selected', t.dataset.url === el.value);
+                });
+              }
+            }
+            schedulePersist();
+          };
+          el.addEventListener('input', handler);
+          el.addEventListener('change', handler);
+        });
+        // 썸네일 클릭 → URL을 input + draft에 반영, 선택 표시 갱신
+        container.querySelectorAll('.thumb').forEach((t) => {
+          t.addEventListener('click', () => {
+            const strip = t.closest('.thumb-strip');
+            if (!strip) return;
+            const rowId = strip.dataset.rowid;
+            const url = t.dataset.url || '';
+            if (!productDrafts[rowId]) productDrafts[rowId] = {};
+            productDrafts[rowId].imageUrl = url;
+            const input = strip.parentElement.querySelector(`input[data-rowid="${CSS.escape(rowId)}"][data-field="imageUrl"]`);
+            if (input) input.value = url;
+            strip.querySelectorAll('.thumb').forEach((x) => x.classList.toggle('selected', x === t));
+            schedulePersist();
+          });
+        });
+        container.querySelectorAll('.applyOneBtn').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); handleApplyOne(btn); });
+        });
+        $('cardSection').style.display = 'block';
+      }
+
+      // 한 작품만 기존 섹션에 덮어쓰기
+      function handleApplyOne(btn) {
+        if (jsonProducts.length === 0) { setStatus('JSON을 먼저 업로드해주세요.', 'error'); return; }
+        const idx = parseInt(btn.dataset.idx, 10);
+        const all = collectProducts();
+        const one = all.find((p) => p.index === idx);
+        if (!one) { setStatus(`작품 ${idx} 데이터를 찾을 수 없어요.`, 'error'); return; }
+        $('runBtn').disabled = true;
+        $('updateContentBtn').disabled = true;
+        btn.disabled = true;
+        setStatus(`작품 ${idx} 덮어쓰는 중...`, '');
+        logEl.style.display = 'none';
+        parent.postMessage({
+          pluginMessage: {
+            type: 'update-content',
+            eventDate: '', // 노티스는 건드리지 않음 (빈 문자열 전송 → 스킵)
+            products: [one],
+          }
+        }, '*');
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+      function escapeAttr(s) { return escapeHtml(s); }
+
+      // ===== 실행 =====
+      function collectProducts() {
+        const products = [];
+        for (let i = 0; i < jsonProducts.length; i++) {
+          const idx = i + 1;
+          const p = jsonProducts[i];
+          const rowId = rowIdOf(p, idx);
+          const draft = productDrafts[rowId] || {};
+          products.push({
+            index: idx,
+            name: (draft.name ?? p.product_name_summary ?? p.product_name ?? '').trim(),
+            option: (draft.option ?? p.default_option ?? '').trim(),
+            originPrice: (draft.originPrice ?? p.origin_price ?? '').trim(),
+            discountRate: (draft.discountRate ?? (p.discount_rate || '').replace(/%/g, '')).trim(),
+            finalPrice: (draft.finalPrice ?? p.final_price ?? '').trim(),
+            imageUrl: (draft.imageUrl ?? p.image_url ?? '').trim(),
+            useBadge: draft.useBadge !== false,
+          });
+        }
+        return products;
+      }
+
+      $('runBtn').onclick = () => {
+        if (jsonProducts.length === 0) { setStatus('JSON을 먼저 업로드해주세요.', 'error'); return; }
+        $('runBtn').disabled = true;
+        $('updateContentBtn').disabled = true;
+        setStatus('섹션 생성 중...', '');
+        logEl.style.display = 'none';
+        parent.postMessage({
+          pluginMessage: {
+            type: 'generate-section',
+            productCount,
+            eventDate,
+            products: collectProducts(),
+          }
+        }, '*');
+      };
+
+      $('updateContentBtn').onclick = () => {
+        if (jsonProducts.length === 0) { setStatus('JSON을 먼저 업로드해주세요.', 'error'); return; }
+        $('runBtn').disabled = true;
+        $('updateContentBtn').disabled = true;
+        setStatus('선택한 섹션에 덮어쓰는 중...', '');
+        logEl.style.display = 'none';
+        parent.postMessage({
+          pluginMessage: {
+            type: 'update-content',
+            eventDate,
+            products: collectProducts(),
+          }
+        }, '*');
+      };
+
+      // ===== 상태 저장/복원 =====
+      function snapshotState() {
+        return {
+          eventDate,
+          jsonText,
+          jsonFileName,
+          productDrafts,
+        };
+      }
+      function persist() {
+        parent.postMessage({ pluginMessage: { type: 'save-state', state: snapshotState() } }, '*');
+      }
+      let persistTimer = null;
+      function schedulePersist() {
+        if (persistTimer) clearTimeout(persistTimer);
+        persistTimer = setTimeout(persist, 400);
+      }
+
+      function restoreState(state) {
+        if (!state) return;
+        if (state.eventDate) { eventDate = state.eventDate; $('eventDate').value = eventDate; }
+        if (state.jsonText) {
+          try {
+            jsonText = state.jsonText;
+            const data = JSON.parse(state.jsonText);
+            jsonProducts = Array.isArray(data.products) ? data.products : [];
+            jsonFileName = state.jsonFileName || '(저장됨)';
+            jsonName.textContent = jsonFileName;
+          } catch { jsonProducts = []; }
+        }
+        if (state.productDrafts && typeof state.productDrafts === 'object') productDrafts = state.productDrafts;
+        renderOverview();
+        renderCards();
+      }
+
+      // ===== 플러그인 응답 =====
+      window.onmessage = (event) => {
+        const msg = event.data && event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === 'restore-state') {
+          restoreState(msg.state);
+        } else if (msg.type === 'progress') {
+          setStatus(msg.message, '');
+        } else if (msg.type === 'error') {
+          setStatus('오류: ' + (msg.message || '알 수 없음'), 'error');
+          reenableButtons();
+        } else if (msg.type === 'done') {
+          setStatus(`완료 · 텍스트 ${msg.textApplied}개 / 이미지 ${msg.imageApplied}개`, 'success');
+          appendLog(msg.log || []);
+          reenableButtons();
+        }
+      };
+
+      function reenableButtons() {
+        $('runBtn').disabled = false;
+        $('updateContentBtn').disabled = false;
+        document.querySelectorAll('.applyOneBtn').forEach((b) => { b.disabled = false; });
+      };
+    </script>
+  </body>
+</html>
